@@ -25,6 +25,13 @@ uint32_t pipeline_common_frame_lost_threshold(uint32_t kbps)
 	return bits + margin;
 }
 
+PipelineSuperFrameThr pipeline_common_superframe_thr(uint32_t kbits)
+{
+	uint32_t p = kbits > UINT32_MAX / 1000U ? UINT32_MAX : kbits * 1000U;
+
+	return (PipelineSuperFrameThr){ .i_bits = UINT32_MAX, .p_bits = p, .b_bits = p };
+}
+
 uint32_t pipeline_common_gop_frames(double gop_seconds, uint32_t fps)
 {
 	uint32_t gop_fps = fps ? fps : 30;

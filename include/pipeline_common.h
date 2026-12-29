@@ -7,6 +7,17 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+/** Per-frame-type bit thresholds of the super-frame cap (SetSuperFrameCfg). */
+typedef struct {
+	uint32_t i_bits, p_bits, b_bits;
+} PipelineSuperFrameThr;
+
+/** P and B frames are capped at `kbits`; I frames are never capped.  A key
+ * frame that cannot be coded below its threshold is aborted and coded again
+ * at the same size, forever: the channel stops for good (measured on this
+ * SoC, github.com/gilankpam/mabur, 2026-09-03-handover-venc-overshoot.md). */
+PipelineSuperFrameThr pipeline_common_superframe_thr(uint32_t kbits);
+
 /** Convert GOP duration in seconds to frame count. */
 uint32_t pipeline_common_gop_frames(double gop_seconds, uint32_t fps);
 

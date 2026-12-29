@@ -1739,11 +1739,12 @@ static int maruko_start_venc(const MarukoBackendConfig *cfg,
 
 	/* Super-frame cap (anti-spike, parity with star6e).  Struct declared
 	 * locally — {eSuperFrmMode, I/P/B bit thresholds}, sizeof 16.  Mode 2 =
-	 * REENCODE.  P/B threshold = superframe_kbits; I = 4×.  0 = off. */
+	 * REENCODE.  P/B threshold = superframe_kbits; I uncapped.  0 = off. */
 	if (cfg->superframe_kbits > 0) {
-		unsigned int thr = cfg->superframe_kbits * 1000;
+		PipelineSuperFrameThr thr = pipeline_common_superframe_thr(
+			cfg->superframe_kbits);
 		struct { unsigned int mode, i_thr, p_thr, b_thr; } sf = {
-			2, thr * 4, thr, thr };
+			2, thr.i_bits, thr.p_bits, thr.b_bits };
 		if (maruko_mi_venc_set_superframe(venc_dev, *chn, &sf) != 0)
 			fprintf(stderr, "WARNING: [maruko] SetSuperFrameCfg(%u kbits)"
 				" failed — no super-frame cap\n", cfg->superframe_kbits);

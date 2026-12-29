@@ -117,8 +117,8 @@ Caps per-frame bit bursts so a single oversized frame can't stall the wfb link
 (steadier latency). When a coded frame exceeds the threshold the SDK re-encodes
 it (`MI_VENC_SUPERFRM_REENCODE`).
 
-- `superframeKbits` = P/B threshold in kbits; the I threshold = 4× (an IDR is
-  legitimately larger). 0 = off.
+- `superframeKbits` = P/B threshold in kbits; I frames are uncapped, because a
+  key frame above its threshold is aborted and re-coded forever. 0 = off.
 - `MI_VENC_SuperFrameCfg_t` = `{eSuperFrmMode, u32SuperIFrmBitsThr,
   u32SuperPFrmBitsThr, u32SuperBFrmBitsThr}`, `sizeof 16`. Layout confirmed
   against Divinus `i6_venc_superframe` ("field-for-field verified"); a

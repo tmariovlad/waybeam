@@ -182,6 +182,15 @@ int test_pipeline_common(void)
 		CHECK("shutter window null ptrs ok", 1);
 	}
 
+	{
+		PipelineSuperFrameThr thr = pipeline_common_superframe_thr(480);
+		CHECK("superframe P cap in bits", thr.p_bits == 480000);
+		CHECK("superframe B cap follows P", thr.b_bits == 480000);
+		CHECK("superframe I uncapped", thr.i_bits == UINT32_MAX);
+		thr = pipeline_common_superframe_thr(UINT32_MAX);
+		CHECK("superframe huge cap does not wrap", thr.p_bits == UINT32_MAX);
+	}
+
 	/* cleanup */
 	unlink(fixture_a);
 	rmdir(tmp_dir);
